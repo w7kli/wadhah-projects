@@ -146,6 +146,33 @@
   .cert p a{color:gold;font-weight:bold;text-decoration:none}
   body.light .cert p a{color:#8a6d00}
 
+
+  /* Zajel creative touches */
+  section{animation:none}
+  img.avatar{animation:floaty 5s ease-in-out infinite,halo 3.2s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes halo{0%,100%{box-shadow:0 0 0 8px rgba(255,215,0,.12),0 0 34px rgba(255,215,0,.28),0 18px 40px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 12px rgba(255,215,0,.06),0 0 54px rgba(255,215,0,.45),0 18px 40px rgba(0,0,0,.6)}}
+  h1{background:linear-gradient(100deg,#b8912a 20%,#ffe98a 40%,gold 55%,#b8912a 75%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+  body.light h1{background:linear-gradient(100deg,#8a6d00 20%,#d4af37 45%,#8a6d00 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes shimmer{to{background-position:220% center}}
+  .btn.icon-btn{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+  #btn-wa{animation-delay:.05s}#btn-ig{animation-delay:.13s}#btn-snap{animation-delay:.21s}#btn-x{animation-delay:.29s}#btn-tg{animation-delay:.37s}#btn-li{animation-delay:.45s}#btn-fb{animation-delay:.53s}
+  @keyframes pop{from{opacity:0;transform:scale(.4) translateY(14px)}to{opacity:1;transform:none}}
+  .btn.icon-btn:hover{transform:translateY(-5px) scale(1.08)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  h2::after{transform:scaleX(0);transition:transform .8s ease .15s}
+  section.in h2::after{transform:scaleX(1)}
+  .cert .seal{display:inline-block;animation:floaty 4.5s ease-in-out infinite}
+  .cert:nth-child(2) .seal{animation-delay:.7s}.cert:nth-child(3) .seal{animation-delay:1.4s}
+  .sale .number{background:linear-gradient(100deg,#b8912a,#ffe98a,gold,#b8912a);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+  #lightbox img{animation:zoomin .35s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+  @keyframes zoomin{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+  #glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,215,0,.13),transparent 65%);transform:translate(-50%,-50%);left:-400px;top:-400px}
+  .scroll-hint{margin-top:26px;font-size:30px;color:gold;cursor:pointer;animation:bounce 1.8s ease-in-out infinite;background:none;border:none}
+  body.light .scroll-hint{color:#8a6d00}
+  @keyframes bounce{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(9px);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -169,6 +196,7 @@
     <br><button class="btn" id="btn-save" onclick="saveContact()" style="cursor:pointer;border:none">📇 احفظ رقمي</button>
     <button class="btn ghost" id="btn-share" onclick="sharePage()" style="cursor:pointer">🔗 شارك الصفحة</button>
     <button class="btn ghost" id="btn-theme" onclick="toggleTheme()" style="cursor:pointer">🌙 / ☀️</button>
+    <br><button class="scroll-hint" id="scroll-hint" aria-label="انزل للأسفل">⌄</button>
   </header>
 
   <section>
@@ -314,7 +342,7 @@ async function sharePage(){
 function toggleTheme(){document.body.classList.toggle('light');}
 
 // 3D tilt for cards
-document.querySelectorAll('.card, .sale').forEach(el => {
+document.querySelectorAll('.card, .sale, .cert').forEach(el => {
   el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
@@ -365,6 +393,22 @@ document.getElementById('toTop').addEventListener('click', () => {
 <div id="lightbox" role="dialog" aria-label="تكبير الشهادة"><img alt="شهادة ورشة خبير مبيعات مكبرة"></div>
 <script>
 (function(){var box=document.getElementById('lightbox');if(!box)return;function bind(cardId,certId){var card=document.getElementById(cardId);var cert=document.getElementById(certId);if(!card||!cert)return;function open(){box.querySelector('img').src=cert.src;box.style.display='flex';}card.addEventListener('click',open);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});}bind('cert1-card','diploma-cert');bind('cert2-card','workshop-cert');bind('cert3-card','ooredoo-cert');box.addEventListener('click',function(){box.style.display='none';});document.addEventListener('keydown',function(e){if(e.key==='Escape')box.style.display='none';});})();
+</script>
+<div id="glow" aria-hidden="true"></div>
+<script>
+(function(){
+  var els=document.querySelectorAll('section,.cert,.tl-item,.sale,.card');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%3)*90)+'ms';io.observe(el);});
+  }
+  var glow=document.getElementById('glow');
+  if(glow&&window.matchMedia('(pointer:fine)').matches){
+    document.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+  }
+  var hint=document.getElementById('scroll-hint');
+  if(hint){hint.addEventListener('click',function(){var s=document.getElementById('about-cert-title');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});}
+})();
 </script>
 </body>
 </html>
