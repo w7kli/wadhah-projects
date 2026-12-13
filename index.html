@@ -173,6 +173,43 @@
   body.light .scroll-hint{color:#8a6d00}
   @keyframes bounce{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(9px);opacity:1}}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+
+  /* Three page themes */
+  .themes button{width:38px;height:38px;border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 16px rgba(0,0,0,.35);transition:.25s}
+  .themes button:hover{transform:scale(1.15)}
+  .themes button.active{outline:3px solid #fff;outline-offset:2px}
+  body.emerald{background:radial-gradient(1000px 500px at 50% -100px,#0d3b34,#04150f 60%);color:#e6fff6}
+  body.emerald h1{background:linear-gradient(100deg,#0f9d76,#8ff5cf,#2ee6a8,#0f9d76);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.emerald h2,body.emerald .cert h3,body.emerald .tl-item h3,body.emerald .cert .hint,body.emerald .scroll-hint{color:#2ee6a8}
+  body.emerald h2::after{background:#2ee6a8}
+  body.emerald img.avatar{border-color:#2ee6a8}
+  body.emerald .cert,body.emerald .card,body.emerald .sale{background:linear-gradient(160deg,#0a2e27,#061a15);border-color:#2ee6a8}
+  body.emerald .cert::before{border-color:rgba(46,230,168,.4)}
+  body.emerald .cert p,body.emerald .card p,body.emerald .tl-item p{color:#d7f5e9}
+  body.emerald .cert .year,body.emerald .greet,body.emerald .typing{color:#a8d8c8}
+  body.emerald .cert p a,body.emerald .card a{color:#2ee6a8}
+  body.emerald .btn{background:linear-gradient(180deg,#5ff0bd,#17b98a);color:#04231a}
+  body.emerald .btn.ghost{background:transparent;color:#2ee6a8;border-color:#2ee6a8}
+  body.emerald .sale .number{background:linear-gradient(100deg,#0f9d76,#8ff5cf,#2ee6a8,#0f9d76);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.emerald .tl-item::before{background:#061a15;border-color:#2ee6a8;box-shadow:0 0 12px rgba(46,230,168,.6)}
+  body.emerald #progress{background:linear-gradient(90deg,#8ff5cf,#2ee6a8)}
+  body.emerald #toTop{background:#061a15;color:#2ee6a8;border-color:#2ee6a8}
+  body.sand{background:linear-gradient(180deg,#fdf6e9,#f3e3c3);color:#4a3220}
+  body.sand h1{background:linear-gradient(100deg,#9a5526,#e0a458,#b96a32,#9a5526);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.sand h2,body.sand .cert h3,body.sand .tl-item h3,body.sand .cert .hint,body.sand .scroll-hint{color:#9a5526}
+  body.sand h2::after{background:#b96a32}
+  body.sand img.avatar{border-color:#b96a32}
+  body.sand .cert,body.sand .card,body.sand .sale{background:rgba(255,248,236,.85);border-color:#b96a32;box-shadow:0 14px 30px rgba(120,72,20,.15)}
+  body.sand .cert::before{border-color:rgba(185,106,50,.45)}
+  body.sand .cert p,body.sand .card p,body.sand .tl-item p{color:#5a4028}
+  body.sand .cert .year,body.sand .greet,body.sand .typing,body.sand .clock,body.sand footer{color:#8a6a4a}
+  body.sand .cert p a,body.sand .card a{color:#9a5526}
+  body.sand .btn{background:linear-gradient(180deg,#e0a458,#b96a32);color:#fff8ec}
+  body.sand .btn.ghost{background:transparent;color:#9a5526;border-color:#b96a32}
+  body.sand .sale .number{background:linear-gradient(100deg,#9a5526,#e0a458,#b96a32,#9a5526);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.sand .tl-item::before{background:#fdf6e9;border-color:#b96a32;box-shadow:0 0 12px rgba(185,106,50,.45)}
+  body.sand #progress{background:linear-gradient(90deg,#e0a458,#b96a32)}
+  body.sand #toTop{background:#fff8ec;color:#9a5526;border-color:#b96a32}
 </style>
 </head>
 <body>
@@ -243,7 +280,7 @@
 
   <footer id="footer">© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️</footer>
 
-  <div class="themes"><button style="background:gold" onclick="setTheme('')" aria-label="ذهبي"></button><button style="background:#d7dde6" onclick="setTheme('silver')" aria-label="فضي"></button><button style="background:#6db9ff" onclick="setTheme('blue')" aria-label="أزرق"></button></div>
+  <div class="themes"><button data-theme="" style="background:linear-gradient(135deg,#ffe98a,gold,#8a6d00)" onclick="setTheme('')" aria-label="الذهبي الملكي" title="الذهبي الملكي"></button><button data-theme="emerald" style="background:linear-gradient(135deg,#8ff5cf,#2ee6a8,#0a2e27)" onclick="setTheme('emerald')" aria-label="الزمردي الليلي" title="الزمردي الليلي"></button><button data-theme="sand" style="background:linear-gradient(135deg,#fdf6e9,#e0a458,#b96a32)" onclick="setTheme('sand')" aria-label="الرملي العماني" title="الرملي العماني"></button></div>
   <button class="btn ghost" id="lang-btn" onclick="toggleLang()" style="cursor:pointer">English</button>
 <script>
 const T = {
@@ -369,7 +406,8 @@ addEventListener('scroll', () => {
   document.getElementById('toTop').style.display = scrollY>400 ? 'block' : 'none';
 });
 // Color themes
-function setTheme(t){ document.body.classList.remove('silver','blue'); if(t) document.body.classList.add(t); }
+function setTheme(t){ document.body.classList.remove('emerald','sand'); if(t) document.body.classList.add(t); document.querySelectorAll('.themes button').forEach(function(b){b.classList.toggle('active',b.dataset.theme===t);}); try{localStorage.setItem('wadhah-theme',t);}catch(e){} }
+try{setTheme(localStorage.getItem('wadhah-theme')||'');}catch(e){setTheme('');}
 // Golden confetti on save contact
 const _save = saveContact;
 saveContact = function(){
