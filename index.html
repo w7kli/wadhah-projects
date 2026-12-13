@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الملف الشخصي | وضاح بيت سعيد</title>
-<meta name="description" content="الصفحة الشخصية لضاح بيت سعيد أبو وهاج — بيع وتسويق">
+<meta name="description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج — بيع وتسويق">
+<meta property="og:title" content="الملف الشخصي | وضاح بيت سعيد">
+<meta property="og:description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج — بيع وتسويق">
+<meta property="og:type" content="profile">
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   body {
@@ -62,6 +65,12 @@
   body.light .card p { color:#333; }
   body.light .typing { color:#555; }
   body.light footer { color:#777; }
+  body.light h1, body.light h2, body.light .btn.ghost, body.light .card a, body.light .price b { color:#8a6d00; }
+  body.light .btn.ghost { border-color:#8a6d00; }
+  body.light h2::after { background:#8a6d00; }
+  body.light .sale { background:rgba(255,255,255,.8); border-color:#b8912a; }
+  body.light .number { color:#8a6d00; }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
   .qr { width:150px; height:150px; border:3px solid gold; border-radius:14px; background:white; padding:6px; }
 </style>
 </head>
@@ -108,7 +117,7 @@
     <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABVElEQVR42u1auRHDMAzjRQNopKzukTSA7hgdP8mpkoIsErBILB8rCIJB2MQf1EXoQtevdQ2yeo7G66+t+3oltZbXgz4pdH3XRYKzlGC/aq5dkKXcHcA+F3uht/G+T/KlnQVgX4D9orzynjoD+3Lei/y7BAH7Or3foj8a9L4E+5vP2T/wOfnY30pE34zmdqLAK1FzLjrJz1efx4MA2Ofy3h+z4jHXVsR+dPA+E3t3lu9S7+QH9rk+R5WG2a39OWUB+0zN0SeszlajxRIes2K2spHWJio5AfssAPtMf28boIOsYD/D+IP36XOtuJuIGITtfSJTKMlzwtqTkV8zHnjMorlWsW9nqAPs6/IcHat4nBsA7JP1PkJjn7L2MQD2yXofEaa+xnWLgyytDvsjyrFdAO9LsHfKW8YDf1+o90F09itgX+hz9ovDHe8A+wJ/j2/J0PUnXS8Xrr38AyIDxAAAAABJRU5ErkJggg==" alt="رمز QR للتواصل واتساب">
   </section>
 
-  <footer>© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️</footer>
+  <footer id="footer">© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️</footer>
 
   <button class="btn ghost" id="lang-btn" onclick="toggleLang()" style="cursor:pointer">English</button>
 <script>
@@ -117,12 +126,12 @@ const T = {
     about:'نبذة عني', c1:'دبلوم مهني تخصص بيع تخصصي وتسويق', c2:'خبرة 18 شهراً بشركة', c3:'ورشة خبير مبيعات',
     sale:'رقم مميز للبيع', price:'السعر: <b>45 ريالاً عُمانياً</b>، قابل للتفاوض للجادين',
     desc:'رقم فودافون مسبق الدفع، سهل الحفظ: بداية 77 وثلاثة أصفار متتالية.<br>إتمام نقل الملكية حسب إجراءات المشغّل.',
-    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل'},
+    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
   en: {dir:'ltr', lang:'en', title:'Personal Profile | Wadhah Bait Said', name:'Wadhah Bait Said | Abu Wahaj', wa:'WhatsApp Me', ig:'Instagram', snap:'Snapchat',
     about:'About Me', c1:'Professional Diploma in Specialized Sales & Marketing', c2:'18 Months of Company Experience', c3:'Sales Expert Workshop',
     sale:'Premium Number for Sale', price:'Price: <b>45 Omani Rials</b>, negotiable for serious buyers',
     desc:'Vodafone prepaid number, easy to remember: starts with 77 and three consecutive zeros.<br>Ownership transfer completed per operator procedures.',
-    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect'}
+    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect', footer:'© 2026 Wadhah Bait Said | Abu Wahaj<br>Made with the help of Zajel 🕊️'}
 };
 let cur = 'ar';
 function toggleLang() {
@@ -149,6 +158,7 @@ function toggleLang() {
   document.getElementById('btn-save').textContent = t.save;
   document.getElementById('btn-share').textContent = t.share;
   document.getElementById('qr-title').textContent = t.qr;
+  document.getElementById('footer').innerHTML = t.footer;
   pi=0; ci=0; del=false;
 }
 
@@ -157,7 +167,8 @@ const cv=document.getElementById('particles'),ctx=cv.getContext('2d');let W,H,ps
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
 addEventListener('resize',resize);resize();
 for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.6,s:Math.random()*0.5+0.15,o:Math.random()*0.7+0.2});
-(function draw(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(255,215,0,'+p.o+')';ctx.fill();p.y-=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}});requestAnimationFrame(draw);})();
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function draw(){if(reducedMotion)return;ctx.clearRect(0,0,W,H);ps.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(255,215,0,'+p.o+')';ctx.fill();p.y-=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}});requestAnimationFrame(draw);})();
 // Typing effect
 const phrases={ar:['بيع وتسويق','أتعلم وأطوّر نفسي','أهلاً وسهلاً بكم'],en:['Sales & Marketing','Learning and growing','Welcome']};
 let pi=0,ci=0,del=false;
@@ -169,17 +180,19 @@ function type(){const list=phrases[cur];const word=list[pi%list.length];
 type();
 // Save contact (vCard)
 function saveContact(){
-  const v=['BEGIN:VCARD','VERSION:3.0','FN:Wadhah Bait Said','TEL;TYPE=CELL:+96898906684',
-  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','END:VCARD'].join('\n');
+  const v=['BEGIN:VCARD','VERSION:3.0','N:Bait Said;Wadhah;;;','FN:Wadhah Bait Said','NICKNAME:أبو وهاج','TEL;TYPE=CELL:+96898906684',
+  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','NOTE:Instagram @015.k | Snapchat @w7kli','END:VCARD'].join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));
   a.download='Wadhah-Bait-Said.vcf';a.click();
 }
 // Share
 async function sharePage(){
-  const data={title:document.title,text:document.title,url:location.href};
+  const isPublic = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.hostname);
+  const url = isPublic ? location.href : 'https://www.instagram.com/015.k';
+  const data={title:document.title,text:document.title,url:url};
   if(navigator.share){try{await navigator.share(data);}catch(e){}}
-  else{await navigator.clipboard.writeText(location.href);alert(cur==='ar'?'تم نسخ رابط الصفحة':'Page link copied');}
+  else{await navigator.clipboard.writeText(url);alert(cur==='ar'?'تم نسخ الرابط':'Link copied');}
 }
 // Theme
 function toggleTheme(){document.body.classList.toggle('light');}
