@@ -101,6 +101,14 @@
   .themes button { width:30px; height:30px; border-radius:50%; border:2px solid #555; cursor:pointer; margin:4px; }
   body.silver h1, body.silver h2, body.silver .number, body.silver .stat .num, body.silver .tl-item h3 { color:#d7dde6; }
   body.blue h1, body.blue h2, body.blue .number, body.blue .stat .num, body.blue .tl-item h3 { color:#6db9ff; }
+
+  .cert { background:linear-gradient(160deg,#221c0c,#141414); border:2px solid gold; border-radius:18px; padding:26px 18px; position:relative; }
+  .cert::before { content:''; position:absolute; inset:7px; border:1px solid rgba(255,215,0,.4); border-radius:13px; pointer-events:none; }
+  .cert .seal { font-size:40px; }
+  .cert h3 { color:gold; font-size:20px; margin:8px 0 4px; }
+  .cert p { color:#e8e0c8; line-height:1.8; }
+  .cert .year { color:#cfc7ae; font-size:15px; direction:ltr; }
+  body.light .cert p { color:#333; }
 </style>
 </head>
 <body>
@@ -152,6 +160,16 @@
     </div>
   </section>
 
+  
+  <section>
+    <h2 id="cert-title">شهاداتي</h2>
+    <div class="grid">
+      <div class="cert"><div class="seal">🎓</div><h3 id="cert1-t">دبلوم مهني</h3><p id="cert1-d">تخصص بيع تخصصي وتسويق</p><p class="year">2019 – 2023</p></div>
+      <div class="cert"><div class="seal">📃</div><h3 id="cert2-t">ورشة خبير مبيعات</h3><p id="cert2-d">بيع احترافي وإقناع العملاء</p><p class="year">10/6/2026</p></div>
+      <div class="cert"><div class="seal">🏅</div><h3 id="cert3-t">خبرة أوريدو</h3><p id="cert3-d">18 شهراً في خدمة العملاء والمبيعات</p><p class="year">5/2025 – 11/2026</p></div>
+    </div>
+  </section>
+
   <section>
     <h2 id="sale-title">رقم مميز للبيع</h2>
     <div class="sale">
@@ -182,12 +200,12 @@ const T = {
     about:'نبذة عني', c1:'دبلوم مهني تخصص بيع تخصصي وتسويق', c2:'خبرة 18 شهراً بشركة', c3:'ورشة خبير مبيعات',
     sale:'رقم مميز للبيع', price:'السعر: <b>45 ريالاً عُمانياً</b>، قابل للتفاوض للجادين',
     desc:'رقم فودافون مسبق الدفع، سهل الحفظ: بداية 77 وثلاثة أصفار متتالية.<br>إتمام نقل الملكية حسب إجراءات المشغّل.',
-    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', tl:'محطاتي', tl1t:'🎓 الدبلوم المهني | 2019 – 2023', tl1d:'دبلوم مهني تخصص بيع تخصصي وتسويق.', tl2t:'🏅 أوريدو | 5/2025 – 11/2026', tl2d:'18 شهراً من الخبرة في أوريدو، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.', tl3t:'📃 ورشة خبير مبيعات | 10/6/2026', tl3d:'طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.', tl4t:'🚀 اليوم', tl4d:'أطوّر نفسي وأبني مشاريعي خطوة بخطوة.', stats:'أرقامي', st1:'شهراً خبرة في أوريدو', st2:'سنوات دراسة الدبلوم', st3:'متابعاً في إنستغرام', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
+    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', tl:'محطاتي', tl1t:'🎓 الدبلوم المهني | 2019 – 2023', tl1d:'دبلوم مهني تخصص بيع تخصصي وتسويق.', tl2t:'🏅 أوريدو | 5/2025 – 11/2026', tl2d:'18 شهراً من الخبرة في أوريدو، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.', tl3t:'📃 ورشة خبير مبيعات | 10/6/2026', tl3d:'طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.', tl4t:'🚀 اليوم', tl4d:'أطوّر نفسي وأبني مشاريعي خطوة بخطوة.', stats:'أرقامي', st1:'شهراً خبرة في أوريدو', st2:'سنوات دراسة الدبلوم', st3:'متابعاً في إنستغرام', cert:'شهاداتي', cert1t:'دبلوم مهني', cert1d:'تخصص بيع تخصصي وتسويق', cert2t:'ورشة خبير مبيعات', cert2d:'بيع احترافي وإقناع العملاء', cert3t:'خبرة أوريدو', cert3d:'18 شهراً في خدمة العملاء والمبيعات', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
   en: {dir:'ltr', lang:'en', title:'Personal Profile | Wadhah Bait Said', name:'Wadhah Bait Said | Abu Wahaj', wa:'WhatsApp Me', ig:'Instagram', snap:'Snapchat',
     about:'About Me', c1:'Professional Diploma in Specialized Sales & Marketing', c2:'18 Months of Company Experience', c3:'Sales Expert Workshop',
     sale:'Premium Number for Sale', price:'Price: <b>45 Omani Rials</b>, negotiable for serious buyers',
     desc:'Vodafone prepaid number, easy to remember: starts with 77 and three consecutive zeros.<br>Ownership transfer completed per operator procedures.',
-    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect', tl:'My Journey', tl1t:'🎓 Professional Diploma | 2019 – 2023', tl1d:'Professional diploma in specialized sales and marketing.', tl2t:'🏅 Ooredoo | 5/2025 – 11/2026', tl2d:'18 months at Ooredoo, learning customer care and achieving targets.', tl3t:'📃 Sales Expert Workshop | 10/6/2026', tl3d:'Developed my skills in professional selling and persuasion.', tl4t:'🚀 Today', tl4d:'Growing myself and building my projects step by step.', stats:'My Numbers', st1:'Months at Ooredoo', st2:'Years of Diploma Study', st3:'Instagram Followers', footer:'© 2026 Wadhah Bait Said | Abu Wahaj<br>Made with the help of Zajel 🕊️'}
+    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect', tl:'My Journey', tl1t:'🎓 Professional Diploma | 2019 – 2023', tl1d:'Professional diploma in specialized sales and marketing.', tl2t:'🏅 Ooredoo | 5/2025 – 11/2026', tl2d:'18 months at Ooredoo, learning customer care and achieving targets.', tl3t:'📃 Sales Expert Workshop | 10/6/2026', tl3d:'Developed my skills in professional selling and persuasion.', tl4t:'🚀 Today', tl4d:'Growing myself and building my projects step by step.', stats:'My Numbers', st1:'Months at Ooredoo', st2:'Years of Diploma Study', st3:'Instagram Followers', cert:'My Certificates', cert1t:'Professional Diploma', cert1d:'Specialized Sales & Marketing', cert2t:'Sales Expert Workshop', cert2d:'Professional selling and persuasion', cert3t:'Ooredoo Experience', cert3d:'18 months in customer service and sales', footer:'© 2026 Wadhah Bait Said | Abu Wahaj<br>Made with the help of Zajel 🕊️'}
 };
 let cur = 'ar';
 function toggleLang() {
@@ -204,6 +222,13 @@ function toggleLang() {
   document.getElementById('card1').textContent = t.c1;
   document.getElementById('card2').textContent = t.c2;
   document.getElementById('card3').textContent = t.c3;
+  document.getElementById('cert-title').textContent = t.cert;
+  document.getElementById('cert1-t').textContent = t.cert1t;
+  document.getElementById('cert1-d').textContent = t.cert1d;
+  document.getElementById('cert2-t').textContent = t.cert2t;
+  document.getElementById('cert2-d').textContent = t.cert2d;
+  document.getElementById('cert3-t').textContent = t.cert3t;
+  document.getElementById('cert3-d').textContent = t.cert3d;
   document.getElementById('sale-title').textContent = t.sale;
   document.getElementById('price').innerHTML = t.price;
   document.getElementById('sale-desc').innerHTML = t.desc;
