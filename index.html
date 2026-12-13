@@ -109,6 +109,14 @@
   .cert p { color:#e8e0c8; line-height:1.8; }
   .cert .year { color:#cfc7ae; font-size:15px; direction:ltr; }
   body.light .cert p { color:#333; }
+
+  .btn.icon-btn{width:58px;height:58px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin:6px;vertical-align:middle;border:none}
+  .btn.icon-btn svg{width:34px;height:34px;display:block}
+  #btn-wa{background:#25d366;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+  #btn-ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);box-shadow:0 8px 22px rgba(214,41,118,.35)}
+  #btn-snap{background:#fffc00;box-shadow:0 8px 22px rgba(255,252,0,.25)}
+  #btn-x{background:#000;border:2px solid #555;box-shadow:0 8px 22px rgba(0,0,0,.5);color:#fff;font-size:30px;font-weight:800}
+  #btn-tg{background:#229ed9;box-shadow:0 8px 22px rgba(34,158,217,.35)}
 </style>
 </head>
 <body>
@@ -122,11 +130,11 @@
     <p class="clock" id="clock"></p>
     <h1 id="name">وضاح بيت سعيد | أبو وهاج</h1>
     <p class="typing" id="typing"></p>
-    <a class="btn" href="https://wa.me/96898906684" id="btn-wa">تواصل واتساب</a>
-    <a class="btn ghost" href="https://www.instagram.com/015.k" id="btn-ig">إنستغرام</a>
-    <a class="btn ghost" href="https://www.snapchat.com/add/w7kli" id="btn-snap">سناب شات</a>
-    <a class="btn ghost" href="https://x.com/Wadhah_015" id="btn-x">𝕏 منصة X</a>
-    <a class="btn ghost" href="https://t.me/W7kli" id="btn-tg">✈️ تلجرام</a>
+    <a class="btn icon-btn" href="https://wa.me/96898906684" id="btn-wa" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="white" d="M32 6C17.6 6 6 17.6 6 32c0 4.6 1.2 9.1 3.5 13L6 58l13.3-3.5C23 56.5 27.4 58 32 58c14.4 0 26-11.6 26-26S46.4 6 32 6z"/><circle cx="32" cy="32" r="21" fill="#25d366"/><g transform="translate(20.5 20.5) scale(0.96)"><path fill="white" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></a>
+    <a class="btn icon-btn" href="https://www.instagram.com/015.k" id="btn-ig" aria-label="إنستغرام" title="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="white" stroke="none"/></svg></a>
+    <a class="btn icon-btn" href="https://www.snapchat.com/add/w7kli" id="btn-snap" aria-label="سناب شات" title="سناب شات"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="#111" stroke-width="0.7" d="M12 2.2c3.2 0 5.8 2.6 5.8 5.8 0 1.1.3 2.2.9 3.2.4.8.1 1.6-.7 1.9-.6.2-.9.6-1 1.2-.1.7-.6 1.1-1.3 1-.8-.1-1.5-.3-2.2-.1-.5.2-1 .3-1.5.3s-1-.1-1.5-.3c-.7-.2-1.4.1-2.2.1-.7.1-1.2-.3-1.3-1-.1-.6-.5-1-1-1.2-.8-.3-1.1-1.1-.7-1.9.6-1 .9-2.1.9-3.2 0-3.2 2.6-5.8 5.8-5.8z"/><circle cx="9.6" cy="10" r="0.9" fill="#111"/><circle cx="14.4" cy="10" r="0.9" fill="#111"/></svg></a>
+    <a class="btn icon-btn" href="https://x.com/Wadhah_015" id="btn-x" aria-label="منصة X" title="منصة X">𝕏</a>
+    <a class="btn icon-btn" href="https://t.me/W7kli" id="btn-tg" aria-label="تلجرام" title="تلجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M9.04 15.31l-.38 4.24c.54 0 .78-.23 1.06-.5l2.55-2.3 5.28 3.86c.97.53 1.66.25 1.92-.9l3.43-16.11c.31-1.42-.51-1.98-1.46-1.63L2.4 9.6C1.02 10.14 1.04 10.98 2.16 11.33l4.87 1.52L18.34 5.7c.53-.35 1.02-.16.62.2L9.04 15.31z"/></svg></a>
     <br><button class="btn" id="btn-save" onclick="saveContact()" style="cursor:pointer;border:none">📇 احفظ رقمي</button>
     <button class="btn ghost" id="btn-share" onclick="sharePage()" style="cursor:pointer">🔗 شارك الصفحة</button>
     <button class="btn ghost" id="btn-theme" onclick="toggleTheme()" style="cursor:pointer">🌙 / ☀️</button>
@@ -217,11 +225,11 @@ function toggleLang() {
   document.documentElement.dir = t.dir;
   document.title = t.title;
   document.getElementById('name').textContent = t.name;
-  document.getElementById('btn-wa').textContent = t.wa;
-  document.getElementById('btn-ig').textContent = t.ig;
-  document.getElementById('btn-snap').textContent = t.snap;
-  document.getElementById('btn-x').textContent = t.x;
-  document.getElementById('btn-tg').textContent = t.tg;
+  document.getElementById('btn-wa').setAttribute('aria-label',t.wa);document.getElementById('btn-wa').title=t.wa;
+  document.getElementById('btn-ig').setAttribute('aria-label',t.ig);document.getElementById('btn-ig').title=t.ig;
+  document.getElementById('btn-snap').setAttribute('aria-label',t.snap);document.getElementById('btn-snap').title=t.snap;
+  document.getElementById('btn-x').setAttribute('aria-label',t.x);document.getElementById('btn-x').title=t.x;
+  document.getElementById('btn-tg').setAttribute('aria-label',t.tg);document.getElementById('btn-tg').title=t.tg;
   document.getElementById('about-title').textContent = t.about;
   document.getElementById('card1').textContent = t.c1;
   document.getElementById('card2').textContent = t.c2;
