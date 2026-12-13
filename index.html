@@ -72,6 +72,18 @@
   body.light .number { color:#8a6d00; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
   .qr { width:150px; height:150px; border:3px solid gold; border-radius:14px; background:white; padding:6px; }
+
+  .timeline { position:relative; max-width:560px; margin:0 auto; text-align:right; }
+  html[dir="ltr"] .timeline { text-align:left; }
+  .timeline::before { content:''; position:absolute; top:6px; bottom:6px; right:11px; width:3px; background:linear-gradient(gold,rgba(255,215,0,.15)); border-radius:3px; }
+  html[dir="ltr"] .timeline::before { right:auto; left:11px; }
+  .tl-item { position:relative; padding:0 44px 26px 0; }
+  html[dir="ltr"] .tl-item { padding:0 0 26px 44px; }
+  .tl-item::before { content:''; position:absolute; top:4px; right:3px; width:19px; height:19px; border-radius:50%; background:#141414; border:4px solid gold; box-shadow:0 0 12px rgba(255,215,0,.6); }
+  html[dir="ltr"] .tl-item::before { right:auto; left:3px; }
+  .tl-item h3 { color:gold; font-size:19px; margin-bottom:4px; }
+  .tl-item p { color:#e8e0c8; line-height:1.8; }
+  body.light .tl-item p { color:#333; }
 </style>
 </head>
 <body>
@@ -94,6 +106,17 @@
       <div class="card"><div class="icon">🎓</div><p><span id="card1">دبلوم مهني تخصص بيع تخصصي وتسويق</span><br><a href="https://www.instagram.com/salalah_vc">@salalah_vc</a></p></div>
       <div class="card"><div class="icon">🏅</div><p><span id="card2">خبرة 18 شهراً بشركة</span><br><a href="https://www.instagram.com/ooredoooman">@ooredoooman</a></p></div>
       <div class="card"><div class="icon">📃</div><p><span id="card3">ورشة خبير مبيعات</span><br><a href="https://www.instagram.com/newmetrics">@newmetrics</a></p></div>
+    </div>
+  </section>
+
+  
+  <section>
+    <h2 id="tl-title">محطاتي</h2>
+    <div class="timeline">
+      <div class="tl-item"><h3 id="tl1-t">🎓 الدبلوم المهني</h3><p id="tl1-d">دبلوم مهني تخصص بيع تخصصي وتسويق.</p></div>
+      <div class="tl-item"><h3 id="tl2-t">🏅 خبرة عملية</h3><p id="tl2-d">18 شهراً من الخبرة في شركة، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.</p></div>
+      <div class="tl-item"><h3 id="tl3-t">📃 ورشة خبير مبيعات</h3><p id="tl3-d">طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.</p></div>
+      <div class="tl-item"><h3 id="tl4-t">🚀 اليوم</h3><p id="tl4-d">أطوّر نفسي وأبني مشاريعي خطوة بخطوة.</p></div>
     </div>
   </section>
 
@@ -158,6 +181,15 @@ function toggleLang() {
   document.getElementById('btn-save').textContent = t.save;
   document.getElementById('btn-share').textContent = t.share;
   document.getElementById('qr-title').textContent = t.qr;
+  document.getElementById('tl-title').textContent = t.tl;
+  document.getElementById('tl1-t').textContent = t.tl1t;
+  document.getElementById('tl1-d').textContent = t.tl1d;
+  document.getElementById('tl2-t').textContent = t.tl2t;
+  document.getElementById('tl2-d').textContent = t.tl2d;
+  document.getElementById('tl3-t').textContent = t.tl3t;
+  document.getElementById('tl3-d').textContent = t.tl3d;
+  document.getElementById('tl4-t').textContent = t.tl4t;
+  document.getElementById('tl4-d').textContent = t.tl4d;
   document.getElementById('footer').innerHTML = t.footer;
   pi=0; ci=0; del=false;
 }
