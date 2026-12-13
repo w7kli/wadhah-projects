@@ -145,6 +145,13 @@
 
   .cert p a{color:gold;font-weight:bold;text-decoration:none}
   body.light .cert p a{color:#8a6d00}
+
+  .stats-compact{margin-top:26px}
+  .stat-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,215,0,.22);border-radius:999px;padding:12px 20px;color:#cfc7ae;font-size:15px}
+  .stat-line .num{color:gold;font-size:20px;direction:ltr}
+  .stat-line .dot{color:gold}
+  body.light .stat-line{background:rgba(255,255,255,.75);color:#555}
+  body.light .stat-line .num,body.light .stat-line .dot{color:#8a6d00}
 </style>
 </head>
 <body>
@@ -184,12 +191,11 @@
 
   
   
-  <section>
-    <h2 id="stats-title">أرقامي</h2>
-    <div class="stats">
-      <div class="stat"><div class="num" data-target="18">0</div><div class="lbl" id="st1">شهراً خبرة في أوريدو</div></div>
-      <div class="stat"><div class="num" data-target="4">0</div><div class="lbl" id="st2">سنوات دراسة الدبلوم</div></div>
-      <div class="stat"><div class="num" data-target="11149">0</div><div class="lbl" id="st3">متابعاً في إنستغرام</div></div>
+  <section class="stats-compact">
+    <div class="stat-line">
+      <span><b class="num" data-target="18">0</b> <span id="st1">شهراً خبرة في أوريدو</span></span><span class="dot">•</span>
+      <span><b class="num" data-target="4">0</b> <span id="st2">سنوات دراسة الدبلوم</span></span><span class="dot">•</span>
+      <span><b class="num" data-target="11149">0</b> <span id="st3">متابعاً في إنستغرام</span></span>
     </div>
   </section>
 
@@ -275,7 +281,6 @@ function toggleLang() {
   document.getElementById('btn-save').textContent = t.save;
   document.getElementById('btn-share').textContent = t.share;
   document.getElementById('qr-title').textContent = t.qr;
-  document.getElementById('stats-title').textContent = t.stats;
   document.getElementById('st1').textContent = t.st1;
   document.getElementById('st2').textContent = t.st2;
   document.getElementById('st3').textContent = t.st3;
@@ -351,7 +356,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(el);
   });
 }, {threshold: 0.4});
-document.querySelectorAll('.stat .num').forEach(el => io.observe(el));
+document.querySelectorAll('.stat-line .num').forEach(el => io.observe(el));
 
 // Greeting by time + Oman clock
 function greetClock(){
