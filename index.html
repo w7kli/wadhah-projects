@@ -118,6 +118,7 @@
   #btn-x{background:#000;border:2px solid #555;box-shadow:0 8px 22px rgba(0,0,0,.5);color:#fff;font-size:30px;font-weight:800}
   #btn-tg{background:#229ed9;box-shadow:0 8px 22px rgba(34,158,217,.35)}
   #btn-li{background:#0a66c2;box-shadow:0 8px 22px rgba(10,102,194,.35);color:#fff;font-size:27px;font-weight:800;font-family:Arial,sans-serif}
+  #btn-fb{background:#1877f2;box-shadow:0 8px 22px rgba(24,119,242,.35)}
 
   h1 { font-size:clamp(19px,5.4vw,34px); }
   body.light .greet { color:#555; }
@@ -148,6 +149,7 @@
     <a class="btn icon-btn" href="https://x.com/Wadhah_015" id="btn-x" aria-label="منصة X" title="منصة X">𝕏</a>
     <a class="btn icon-btn" href="https://t.me/W7kli" id="btn-tg" aria-label="تلجرام" title="تلجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M9.04 15.31l-.38 4.24c.54 0 .78-.23 1.06-.5l2.55-2.3 5.28 3.86c.97.53 1.66.25 1.92-.9l3.43-16.11c.31-1.42-.51-1.98-1.46-1.63L2.4 9.6C1.02 10.14 1.04 10.98 2.16 11.33l4.87 1.52L18.34 5.7c.53-.35 1.02-.16.62.2L9.04 15.31z"/></svg></a>
     <a class="btn icon-btn" href="https://www.linkedin.com/in/wadhah-bait-said-703549151" id="btn-li" aria-label="LinkedIn" title="LinkedIn">in</a>
+    <a class="btn icon-btn" href="https://www.facebook.com/share/1A5Sgm7mgJ/" id="btn-fb" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
     <br><button class="btn" id="btn-save" onclick="saveContact()" style="cursor:pointer;border:none">📇 احفظ رقمي</button>
     <button class="btn ghost" id="btn-share" onclick="sharePage()" style="cursor:pointer">🔗 شارك الصفحة</button>
     <button class="btn ghost" id="btn-theme" onclick="toggleTheme()" style="cursor:pointer">🌙 / ☀️</button>
@@ -219,7 +221,7 @@
   <button class="btn ghost" id="lang-btn" onclick="toggleLang()" style="cursor:pointer">English</button>
 <script>
 const T = {
-  ar: {dir:'rtl', lang:'ar', title:'الملف الشخصي | وضاح بيت سعيد', name:'وضاح بيت سعيد | أبو وهاج', wa:'تواصل واتساب', ig:'إنستغرام', snap:'سناب شات', x:'𝕏 منصة X', tg:'✈️ تلجرام', li:'LinkedIn',
+  ar: {dir:'rtl', lang:'ar', title:'الملف الشخصي | وضاح بيت سعيد', name:'وضاح بيت سعيد | أبو وهاج', wa:'تواصل واتساب', ig:'إنستغرام', snap:'سناب شات', x:'𝕏 منصة X', tg:'✈️ تلجرام', li:'LinkedIn', fb:'Facebook', fb:'فيسبوك',
     about:'نبذة عني', c1:'دبلوم مهني تخصص بيع تخصصي وتسويق', c2:'خبرة 18 شهراً بشركة', c3:'ورشة خبير مبيعات',
     sale:'رقم مميز للبيع', price:'السعر: <b>45 ريالاً عُمانياً</b>، قابل للتفاوض للجادين',
     desc:'رقم فودافون مسبق الدفع، سهل الحفظ: بداية 77 وثلاثة أصفار متتالية.<br>إتمام نقل الملكية حسب إجراءات المشغّل.',
@@ -244,6 +246,7 @@ function toggleLang() {
   document.getElementById('btn-x').setAttribute('aria-label',t.x);document.getElementById('btn-x').title=t.x;
   document.getElementById('btn-tg').setAttribute('aria-label',t.tg);document.getElementById('btn-tg').title=t.tg;
   document.getElementById('btn-li').setAttribute('aria-label',t.li);document.getElementById('btn-li').title=t.li;
+  document.getElementById('btn-fb').setAttribute('aria-label',t.fb);document.getElementById('btn-fb').title=t.fb;
   document.getElementById('about-title').textContent = t.about;
   document.getElementById('card1').textContent = t.c1;
   document.getElementById('card2').textContent = t.c2;
@@ -301,7 +304,7 @@ type();
 // Save contact (vCard)
 function saveContact(){
   const v=['BEGIN:VCARD','VERSION:3.0','N:Bait Said;Wadhah;;;','FN:Wadhah Bait Said','NICKNAME:أبو وهاج','TEL;TYPE=CELL:+96898906684',
-  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','URL:https://x.com/Wadhah_015','URL:https://t.me/W7kli','URL:https://www.linkedin.com/in/wadhah-bait-said-703549151','NOTE:Instagram @015.k | Snapchat @w7kli | X | Telegram | LinkedIn','END:VCARD'].join('\r\n');
+  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','URL:https://x.com/Wadhah_015','URL:https://t.me/W7kli','URL:https://www.linkedin.com/in/wadhah-bait-said-703549151','URL:https://www.facebook.com/share/1A5Sgm7mgJ/','NOTE:Instagram @015.k | Snapchat @w7kli | X | Telegram | LinkedIn | Facebook','END:VCARD'].join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));
   a.download='Wadhah-Bait-Said.vcf';a.click();
