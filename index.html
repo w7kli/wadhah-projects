@@ -86,6 +86,12 @@
   body.light .tl-item p { color:#333; }
 
   .card, .sale { transform-style:preserve-3d; will-change:transform; }
+
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; max-width:760px; margin:0 auto; }
+  .stat { background:rgba(255,255,255,.045); border:1px solid rgba(255,215,0,.22); border-radius:18px; padding:22px 12px; }
+  .stat .num { font-size:38px; font-weight:800; color:gold; direction:ltr; }
+  .stat .lbl { color:#cfc7ae; margin-top:4px; }
+  body.light .stat .lbl { color:#555; }
 </style>
 </head>
 <body>
@@ -112,6 +118,16 @@
   </section>
 
   
+  
+  <section>
+    <h2 id="stats-title">أرقامي</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" data-target="18">0</div><div class="lbl" id="st1">شهراً خبرة في أوريدو</div></div>
+      <div class="stat"><div class="num" data-target="4">0</div><div class="lbl" id="st2">سنوات دراسة الدبلوم</div></div>
+      <div class="stat"><div class="num" data-target="11149">0</div><div class="lbl" id="st3">متابعاً في إنستغرام</div></div>
+    </div>
+  </section>
+
   <section>
     <h2 id="tl-title">محطاتي</h2>
     <div class="timeline">
@@ -151,12 +167,12 @@ const T = {
     about:'نبذة عني', c1:'دبلوم مهني تخصص بيع تخصصي وتسويق', c2:'خبرة 18 شهراً بشركة', c3:'ورشة خبير مبيعات',
     sale:'رقم مميز للبيع', price:'السعر: <b>45 ريالاً عُمانياً</b>، قابل للتفاوض للجادين',
     desc:'رقم فودافون مسبق الدفع، سهل الحفظ: بداية 77 وثلاثة أصفار متتالية.<br>إتمام نقل الملكية حسب إجراءات المشغّل.',
-    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', tl:'محطاتي', tl1t:'🎓 الدبلوم المهني | 2019 – 2023', tl1d:'دبلوم مهني تخصص بيع تخصصي وتسويق.', tl2t:'🏅 أوريدو | 5/2025 – 11/2026', tl2d:'18 شهراً من الخبرة في أوريدو، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.', tl3t:'📃 ورشة خبير مبيعات | 10/6/2026', tl3d:'طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.', tl4t:'🚀 اليوم', tl4d:'أطوّر نفسي وأبني مشاريعي خطوة بخطوة.', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
+    ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', tl:'محطاتي', tl1t:'🎓 الدبلوم المهني | 2019 – 2023', tl1d:'دبلوم مهني تخصص بيع تخصصي وتسويق.', tl2t:'🏅 أوريدو | 5/2025 – 11/2026', tl2d:'18 شهراً من الخبرة في أوريدو، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.', tl3t:'📃 ورشة خبير مبيعات | 10/6/2026', tl3d:'طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.', tl4t:'🚀 اليوم', tl4d:'أطوّر نفسي وأبني مشاريعي خطوة بخطوة.', stats:'أرقامي', st1:'شهراً خبرة في أوريدو', st2:'سنوات دراسة الدبلوم', st3:'متابعاً في إنستغرام', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
   en: {dir:'ltr', lang:'en', title:'Personal Profile | Wadhah Bait Said', name:'Wadhah Bait Said | Abu Wahaj', wa:'WhatsApp Me', ig:'Instagram', snap:'Snapchat',
     about:'About Me', c1:'Professional Diploma in Specialized Sales & Marketing', c2:'18 Months of Company Experience', c3:'Sales Expert Workshop',
     sale:'Premium Number for Sale', price:'Price: <b>45 Omani Rials</b>, negotiable for serious buyers',
     desc:'Vodafone prepaid number, easy to remember: starts with 77 and three consecutive zeros.<br>Ownership transfer completed per operator procedures.',
-    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect', tl:'My Journey', tl1t:'🎓 Professional Diploma | 2019 – 2023', tl1d:'Professional diploma in specialized sales and marketing.', tl2t:'🏅 Ooredoo | 5/2025 – 11/2026', tl2d:'18 months at Ooredoo, learning customer care and achieving targets.', tl3t:'📃 Sales Expert Workshop | 10/6/2026', tl3d:'Developed my skills in professional selling and persuasion.', tl4t:'🚀 Today', tl4d:'Growing myself and building my projects step by step.', footer:'© 2026 Wadhah Bait Said | Abu Wahaj<br>Made with the help of Zajel 🕊️'}
+    ask:'Ask on WhatsApp', projects:'My Projects', pdesc:'First project coming soon, God willing.', btn:'العربية', save:'📇 Save My Number', share:'🔗 Share Page', qr:'Scan to Connect', tl:'My Journey', tl1t:'🎓 Professional Diploma | 2019 – 2023', tl1d:'Professional diploma in specialized sales and marketing.', tl2t:'🏅 Ooredoo | 5/2025 – 11/2026', tl2d:'18 months at Ooredoo, learning customer care and achieving targets.', tl3t:'📃 Sales Expert Workshop | 10/6/2026', tl3d:'Developed my skills in professional selling and persuasion.', tl4t:'🚀 Today', tl4d:'Growing myself and building my projects step by step.', stats:'My Numbers', st1:'Months at Ooredoo', st2:'Years of Diploma Study', st3:'Instagram Followers', footer:'© 2026 Wadhah Bait Said | Abu Wahaj<br>Made with the help of Zajel 🕊️'}
 };
 let cur = 'ar';
 function toggleLang() {
@@ -183,6 +199,10 @@ function toggleLang() {
   document.getElementById('btn-save').textContent = t.save;
   document.getElementById('btn-share').textContent = t.share;
   document.getElementById('qr-title').textContent = t.qr;
+  document.getElementById('stats-title').textContent = t.stats;
+  document.getElementById('st1').textContent = t.st1;
+  document.getElementById('st2').textContent = t.st2;
+  document.getElementById('st3').textContent = t.st3;
   document.getElementById('tl-title').textContent = t.tl;
   document.getElementById('tl1-t').textContent = t.tl1t;
   document.getElementById('tl1-d').textContent = t.tl1d;
@@ -241,6 +261,21 @@ document.querySelectorAll('.card, .sale').forEach(el => {
   });
   el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 });
+
+// Animated counters
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.target, t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - t0) / 1600, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+    io.unobserve(el);
+  });
+}, {threshold: 0.4});
+document.querySelectorAll('.stat .num').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
