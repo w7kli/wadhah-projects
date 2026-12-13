@@ -208,6 +208,36 @@
   body.sand .tl-item::before{background:#fdf6e9;border-color:#b96a32;box-shadow:0 0 12px rgba(185,106,50,.45)}
   body.sand #progress{background:linear-gradient(90deg,#e0a458,#b96a32)}
   body.sand #toTop{background:#fff8ec;color:#9a5526;border-color:#b96a32}
+
+  /* Day/night for emerald and sand */
+  body.emerald.light{background:linear-gradient(180deg,#f2fff9,#d9f5e8);color:#0b352b}
+  body.emerald.light h1{background:linear-gradient(100deg,#0a6b50,#17b98a,#0a6b50);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.emerald.light h2,body.emerald.light .cert h3,body.emerald.light .tl-item h3,body.emerald.light .cert .hint,body.emerald.light .scroll-hint{color:#0a6b50}
+  body.emerald.light h2::after{background:#17b98a}
+  body.emerald.light img.avatar{border-color:#17b98a}
+  body.emerald.light .cert,body.emerald.light .card,body.emerald.light .sale{background:rgba(255,255,255,.85);border-color:#17b98a;box-shadow:0 14px 30px rgba(10,107,80,.14)}
+  body.emerald.light .cert::before{border-color:rgba(23,185,138,.45)}
+  body.emerald.light .cert p,body.emerald.light .card p,body.emerald.light .tl-item p{color:#24584a}
+  body.emerald.light .cert .year,body.emerald.light .greet,body.emerald.light .typing,body.emerald.light .clock,body.emerald.light footer{color:#5a8577}
+  body.emerald.light .cert p a,body.emerald.light .card a{color:#0a6b50}
+  body.emerald.light .btn.ghost{background:transparent;color:#0a6b50;border-color:#17b98a}
+  body.emerald.light .sale .number{background:linear-gradient(100deg,#0a6b50,#17b98a,#0a6b50);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.emerald.light .tl-item::before{background:#f2fff9;border-color:#17b98a}
+  body.emerald.light #toTop{background:#fff;color:#0a6b50;border-color:#17b98a}
+  body.sand:not(.light){background:radial-gradient(1000px 500px at 50% -100px,#4a2c14,#170d05 60%);color:#f7ead2}
+  body.sand:not(.light) h1{background:linear-gradient(100deg,#c47a3a,#ffd9a0,#e0a458,#c47a3a);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.sand:not(.light) h2,body.sand:not(.light) .cert h3,body.sand:not(.light) .tl-item h3,body.sand:not(.light) .cert .hint,body.sand:not(.light) .scroll-hint{color:#e0a458}
+  body.sand:not(.light) h2::after{background:#e0a458}
+  body.sand:not(.light) img.avatar{border-color:#e0a458}
+  body.sand:not(.light) .cert,body.sand:not(.light) .card,body.sand:not(.light) .sale{background:linear-gradient(160deg,#33200f,#1d1207);border-color:#c47a3a;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  body.sand:not(.light) .cert::before{border-color:rgba(224,164,88,.4)}
+  body.sand:not(.light) .cert p,body.sand:not(.light) .card p,body.sand:not(.light) .tl-item p{color:#efdfc2}
+  body.sand:not(.light) .cert .year,body.sand:not(.light) .greet,body.sand:not(.light) .typing,body.sand:not(.light) .clock,body.sand:not(.light) footer{color:#c9ab7d}
+  body.sand:not(.light) .cert p a,body.sand:not(.light) .card a{color:#e0a458}
+  body.sand:not(.light) .btn.ghost{background:transparent;color:#e0a458;border-color:#c47a3a}
+  body.sand:not(.light) .sale .number{background:linear-gradient(100deg,#c47a3a,#ffd9a0,#e0a458,#c47a3a);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.sand:not(.light) .tl-item::before{background:#1d1207;border-color:#e0a458}
+  body.sand:not(.light) #toTop{background:#1d1207;color:#e0a458;border-color:#c47a3a}
 </style>
 </head>
 <body>
@@ -374,7 +404,7 @@ async function sharePage(){
   else{await navigator.clipboard.writeText(url);alert(cur==='ar'?'تم نسخ الرابط':'Link copied');}
 }
 // Theme
-function toggleTheme(){document.body.classList.toggle('light');}
+function toggleTheme(){document.body.classList.toggle('light');try{localStorage.setItem('wadhah-light',document.body.classList.contains('light')?'1':'0');}catch(e){}}
 
 // 3D tilt for cards
 document.querySelectorAll('.card, .sale, .cert').forEach(el => {
@@ -404,8 +434,8 @@ addEventListener('scroll', () => {
   document.getElementById('toTop').style.display = scrollY>400 ? 'block' : 'none';
 });
 // Color themes
-function setTheme(t){ document.body.classList.remove('emerald','sand'); if(t) document.body.classList.add(t); document.querySelectorAll('.themes button').forEach(function(b){b.classList.toggle('active',b.dataset.theme===t);}); try{localStorage.setItem('wadhah-theme',t);}catch(e){} }
-try{setTheme(localStorage.getItem('wadhah-theme')||'');}catch(e){setTheme('');}
+function setTheme(t){ document.body.classList.remove('emerald','sand'); if(t) document.body.classList.add(t); if(t==='sand') document.body.classList.add('light'); if(t==='emerald') document.body.classList.remove('light'); document.querySelectorAll('.themes button').forEach(function(b){b.classList.toggle('active',b.dataset.theme===t);}); try{localStorage.setItem('wadhah-theme',t);}catch(e){} }
+try{setTheme(localStorage.getItem('wadhah-theme')||'');var _l=localStorage.getItem('wadhah-light');if(_l!==null)document.body.classList.toggle('light',_l==='1');}catch(e){setTheme('');}
 // Golden confetti on save contact
 const _save = saveContact;
 saveContact = function(){
