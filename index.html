@@ -125,7 +125,7 @@
     <a class="btn" href="https://wa.me/96898906684" id="btn-wa">تواصل واتساب</a>
     <a class="btn ghost" href="https://www.instagram.com/015.k" id="btn-ig">إنستغرام</a>
     <a class="btn ghost" href="https://www.snapchat.com/add/w7kli" id="btn-snap">سناب شات</a>
-    <a class="btn ghost" href="https://x.com/Wadhah_015" id="btn-x">𝕏 @Wadhah_015</a>
+    <a class="btn ghost" href="https://x.com/Wadhah_015" id="btn-x">𝕏 منصة X</a>
     <br><button class="btn" id="btn-save" onclick="saveContact()" style="cursor:pointer;border:none">📇 احفظ رقمي</button>
     <button class="btn ghost" id="btn-share" onclick="sharePage()" style="cursor:pointer">🔗 شارك الصفحة</button>
     <button class="btn ghost" id="btn-theme" onclick="toggleTheme()" style="cursor:pointer">🌙 / ☀️</button>
@@ -197,12 +197,12 @@
   <button class="btn ghost" id="lang-btn" onclick="toggleLang()" style="cursor:pointer">English</button>
 <script>
 const T = {
-  ar: {dir:'rtl', lang:'ar', title:'الملف الشخصي | وضاح بيت سعيد', name:'وضاح بيت سعيد | أبو وهاج', wa:'تواصل واتساب', ig:'إنستغرام', snap:'سناب شات', x:'𝕏 @Wadhah_015',
+  ar: {dir:'rtl', lang:'ar', title:'الملف الشخصي | وضاح بيت سعيد', name:'وضاح بيت سعيد | أبو وهاج', wa:'تواصل واتساب', ig:'إنستغرام', snap:'سناب شات', x:'𝕏 منصة X',
     about:'نبذة عني', c1:'دبلوم مهني تخصص بيع تخصصي وتسويق', c2:'خبرة 18 شهراً بشركة', c3:'ورشة خبير مبيعات',
     sale:'رقم مميز للبيع', price:'السعر: <b>45 ريالاً عُمانياً</b>، قابل للتفاوض للجادين',
     desc:'رقم فودافون مسبق الدفع، سهل الحفظ: بداية 77 وثلاثة أصفار متتالية.<br>إتمام نقل الملكية حسب إجراءات المشغّل.',
     ask:'استفسر واتساب', projects:'مشاريعي', pdesc:'أول مشروع قادم قريباً بإذن الله.', btn:'English', save:'📇 احفظ رقمي', share:'🔗 شارك الصفحة', qr:'امسح للتواصل', tl:'محطاتي', tl1t:'🎓 الدبلوم المهني | 2019 – 2023', tl1d:'دبلوم مهني تخصص بيع تخصصي وتسويق.', tl2t:'🏅 أوريدو | 5/2025 – 11/2026', tl2d:'18 شهراً من الخبرة في أوريدو، تعلمت فيها التعامل مع العملاء وتحقيق الأهداف.', tl3t:'📃 ورشة خبير مبيعات | 10/6/2026', tl3d:'طوّرت مهاراتي في البيع الاحترافي وإقناع العملاء.', tl4t:'🚀 اليوم', tl4d:'أطوّر نفسي وأبني مشاريعي خطوة بخطوة.', stats:'أرقامي', st1:'شهراً خبرة في أوريدو', st2:'سنوات دراسة الدبلوم', st3:'متابعاً في إنستغرام', cert:'شهاداتي', cert1t:'دبلوم مهني', cert1d:'تخصص بيع تخصصي وتسويق', cert2t:'ورشة خبير مبيعات', cert2d:'بيع احترافي وإقناع العملاء', cert3t:'خبرة أوريدو', cert3d:'18 شهراً في خدمة العملاء والمبيعات', footer:'© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️'},
-  en: {dir:'ltr', lang:'en', title:'Personal Profile | Wadhah Bait Said', name:'Wadhah Bait Said | Abu Wahaj', wa:'WhatsApp Me', ig:'Instagram', snap:'Snapchat', x:'𝕏 @Wadhah_015',
+  en: {dir:'ltr', lang:'en', title:'Personal Profile | Wadhah Bait Said', name:'Wadhah Bait Said | Abu Wahaj', wa:'WhatsApp Me', ig:'Instagram', snap:'Snapchat', x:'𝕏 X',
     about:'About Me', c1:'Professional Diploma in Specialized Sales & Marketing', c2:'18 Months of Company Experience', c3:'Sales Expert Workshop',
     sale:'Premium Number for Sale', price:'Price: <b>45 Omani Rials</b>, negotiable for serious buyers',
     desc:'Vodafone prepaid number, easy to remember: starts with 77 and three consecutive zeros.<br>Ownership transfer completed per operator procedures.',
@@ -277,7 +277,7 @@ type();
 // Save contact (vCard)
 function saveContact(){
   const v=['BEGIN:VCARD','VERSION:3.0','N:Bait Said;Wadhah;;;','FN:Wadhah Bait Said','NICKNAME:أبو وهاج','TEL;TYPE=CELL:+96898906684',
-  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','URL:https://x.com/Wadhah_015','NOTE:Instagram @015.k | Snapchat @w7kli | X @Wadhah_015','END:VCARD'].join('\r\n');
+  'URL:https://www.instagram.com/015.k','URL:https://www.snapchat.com/add/w7kli','URL:https://x.com/Wadhah_015','NOTE:Instagram @015.k | Snapchat @w7kli | X','END:VCARD'].join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));
   a.download='Wadhah-Bait-Said.vcf';a.click();
