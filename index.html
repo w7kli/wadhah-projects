@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الملف الشخصي | وضاح بيت سعيد</title>
-<meta name="description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج — بيع وتسويق">
+<meta name="description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج">
 <meta property="og:title" content="الملف الشخصي | وضاح بيت سعيد">
-<meta property="og:description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج — بيع وتسويق">
+<meta property="og:description" content="الملف الشخصي لوضاح بيت سعيد أبو وهاج">
 <meta property="og:type" content="profile">
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -239,7 +239,7 @@ for(let i=0;i<70;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHe
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function draw(){if(reducedMotion)return;ctx.clearRect(0,0,W,H);ps.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(255,215,0,'+p.o+')';ctx.fill();p.y-=p.s;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}});requestAnimationFrame(draw);})();
 // Typing effect
-const phrases={ar:['بيع وتسويق','أتعلم وأطوّر نفسي','أهلاً وسهلاً بكم'],en:['Sales & Marketing','Learning and growing','Welcome']};
+const phrases={ar:['أتعلم وأطوّر نفسي','أهلاً وسهلاً بكم'],en:['Learning and growing','Welcome']};
 let pi=0,ci=0,del=false;
 function type(){const list=phrases[cur];const word=list[pi%list.length];
   document.getElementById('typing').textContent=word.slice(0,ci);
