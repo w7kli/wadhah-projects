@@ -84,6 +84,8 @@
   .tl-item h3 { color:gold; font-size:19px; margin-bottom:4px; }
   .tl-item p { color:#e8e0c8; line-height:1.8; }
   body.light .tl-item p { color:#333; }
+
+  .card, .sale { transform-style:preserve-3d; will-change:transform; }
 </style>
 </head>
 <body>
@@ -228,6 +230,17 @@ async function sharePage(){
 }
 // Theme
 function toggleTheme(){document.body.classList.toggle('light');}
+
+// 3D tilt for cards
+document.querySelectorAll('.card, .sale').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`;
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
 </script>
 </body>
 </html>
