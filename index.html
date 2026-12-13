@@ -238,6 +238,21 @@
   body.sand:not(.light) .sale .number{background:linear-gradient(100deg,#c47a3a,#ffd9a0,#e0a458,#c47a3a);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
   body.sand:not(.light) .tl-item::before{background:#1d1207;border-color:#e0a458}
   body.sand:not(.light) #toTop{background:#1d1207;color:#e0a458;border-color:#c47a3a}
+
+  /* QR frame */
+  .qr-frame{--q:gold;position:relative;display:inline-block;padding:18px;border:2px solid var(--q);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 0 6px rgba(255,215,0,.07),0 18px 40px rgba(0,0,0,.45)}
+  .qr-frame::before{content:'';position:absolute;inset:7px;border:1px solid var(--q);border-radius:16px;opacity:.45;pointer-events:none}
+  .qr-frame .qc{position:absolute;width:26px;height:26px;border:4px solid var(--q);z-index:1}
+  .qr-frame .tl{top:-4px;left:-4px;border-right:none;border-bottom:none;border-top-left-radius:22px}
+  .qr-frame .tr{top:-4px;right:-4px;border-left:none;border-bottom:none;border-top-right-radius:22px}
+  .qr-frame .bl{bottom:-4px;left:-4px;border-right:none;border-top:none;border-bottom-left-radius:22px}
+  .qr-frame .br{bottom:-4px;right:-4px;border-left:none;border-top:none;border-bottom-right-radius:22px}
+  .qr-frame .qr{border:none;display:block}
+  body.light .qr-frame{--q:#8a6d00;background:rgba(255,255,255,.7)}
+  body.emerald .qr-frame{--q:#2ee6a8}
+  body.emerald.light .qr-frame{--q:#17b98a}
+  body.sand .qr-frame{--q:#b96a32;background:rgba(255,248,236,.8)}
+  body.sand:not(.light) .qr-frame{--q:#e0a458;background:rgba(255,255,255,.04)}
 </style>
 </head>
 <body>
@@ -303,7 +318,7 @@
 
   <section>
     <h2 id="qr-title">امسح للتواصل</h2>
-    <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABVElEQVR42u1auRHDMAzjRQNopKzukTSA7hgdP8mpkoIsErBILB8rCIJB2MQf1EXoQtevdQ2yeo7G66+t+3oltZbXgz4pdH3XRYKzlGC/aq5dkKXcHcA+F3uht/G+T/KlnQVgX4D9orzynjoD+3Lei/y7BAH7Or3foj8a9L4E+5vP2T/wOfnY30pE34zmdqLAK1FzLjrJz1efx4MA2Ofy3h+z4jHXVsR+dPA+E3t3lu9S7+QH9rk+R5WG2a39OWUB+0zN0SeszlajxRIes2K2spHWJio5AfssAPtMf28boIOsYD/D+IP36XOtuJuIGITtfSJTKMlzwtqTkV8zHnjMorlWsW9nqAPs6/IcHat4nBsA7JP1PkJjn7L2MQD2yXofEaa+xnWLgyytDvsjyrFdAO9LsHfKW8YDf1+o90F09itgX+hz9ovDHe8A+wJ/j2/J0PUnXS8Xrr38AyIDxAAAAABJRU5ErkJggg==" alt="رمز QR للتواصل واتساب">
+    <div class="qr-frame"><span class="qc tl"></span><span class="qc tr"></span><span class="qc bl"></span><span class="qc br"></span><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABVElEQVR42u1auRHDMAzjRQNopKzukTSA7hgdP8mpkoIsErBILB8rCIJB2MQf1EXoQtevdQ2yeo7G66+t+3oltZbXgz4pdH3XRYKzlGC/aq5dkKXcHcA+F3uht/G+T/KlnQVgX4D9orzynjoD+3Lei/y7BAH7Or3foj8a9L4E+5vP2T/wOfnY30pE34zmdqLAK1FzLjrJz1efx4MA2Ofy3h+z4jHXVsR+dPA+E3t3lu9S7+QH9rk+R5WG2a39OWUB+0zN0SeszlajxRIes2K2spHWJio5AfssAPtMf28boIOsYD/D+IP36XOtuJuIGITtfSJTKMlzwtqTkV8zHnjMorlWsW9nqAPs6/IcHat4nBsA7JP1PkJjn7L2MQD2yXofEaa+xnWLgyytDvsjyrFdAO9LsHfKW8YDf1+o90F09itgX+hz9ovDHe8A+wJ/j2/J0PUnXS8Xrr38AyIDxAAAAABJRU5ErkJggg==" alt="رمز QR للتواصل واتساب"></div>
   </section>
 
   <footer id="footer">© 2026 وضاح بيت سعيد | أبو وهاج<br>صُنعت هذه الصفحة بمساعدة زاجل 🕊️</footer>
